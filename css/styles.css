@@ -99,6 +99,39 @@
       border-radius: 0 var(--radius) var(--radius) 0;
     }
 
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 75ch) 220px;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .about-layout .about-quote {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .about-layout__badge {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      height: auto;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-layout__badge {
+        grid-column: 1;
+        grid-row: 2;
+        width: 180px;
+        margin: 0 auto;
+      }
+    }
+
     .about-quote__text p + p {
       margin-top: 1.25rem;
     }
