@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shala Yoga - Affiche A4</title>
+  <style>
+    :root {
+      --color-bg: #f8f6f1;
+      --color-brand: #a07850;
+      --color-accent: #b56f6f;
+      --color-text: #3a3530;
+      --color-text-soft: #6b6560;
+      --color-border: #d8d4cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #ece8e2;
+      color: var(--color-text);
+      padding: 16px;
+    }
+
+    .help {
+      max-width: 760px;
+      margin: 0 auto 14px;
+      padding: 10px 12px;
+      border: 1px solid #ddcec0;
+      background: #fffaf5;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .help strong {
+      color: #8b6643;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: var(--color-bg);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+      padding: 14mm;
+    }
+
+    .frame {
+      height: 100%;
+      border: 0.3mm solid rgba(181, 111, 111, 0.35);
+      padding: 11mm 10mm 11mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .logo {
+      height: 54mm;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 54pt;
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--color-brand);
+      margin-top: 5mm;
+    }
+
+    .subtitle {
+      font-size: 13pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      margin-right: -0.32em;
+      color: var(--color-accent);
+      margin-top: 3mm;
+    }
+
+    .rule {
+      width: 24mm;
+      height: 0.3mm;
+      background: rgba(181, 111, 111, 0.5);
+      margin: 8mm 0;
+      flex-shrink: 0;
+    }
+
+    .practices {
+      list-style: none;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .practice {
+      padding: 0 2mm;
+    }
+
+    .practice + .practice {
+      border-left: 0.3mm solid var(--color-border);
+    }
+
+    .practice__name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20pt;
+      white-space: nowrap;
+      line-height: 1.15;
+      font-weight: 400;
+      color: var(--color-text);
+    }
+
+    .practice__desc {
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: var(--color-text-soft);
+      margin: 3mm auto 0;
+      max-width: 40mm;
+    }
+
+    .online {
+      width: calc(100% - 12mm);
+      margin-top: 11mm;
+      padding: 8mm 10mm 9mm;
+      background: #fff;
+      border: 0.3mm solid var(--color-border);
+      border-radius: 2mm;
+    }
+
+    .online__label {
+      font-size: 9.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-right: -0.2em;
+      color: var(--color-accent);
+    }
+
+    .online__title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30pt;
+      line-height: 1.15;
+      font-weight: 400;
+      color: var(--color-brand);
+      margin-top: 2mm;
+    }
+
+    .online__desc {
+      font-size: 12pt;
+      line-height: 1.55;
+      color: var(--color-text-soft);
+      margin-top: 3mm;
+    }
+
+    .contact {
+      margin-top: auto;
+      width: 100%;
+      padding-top: 8mm;
+      border-top: 0.3mm solid var(--color-border);
+    }
+
+    .contact__url {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30pt;
+      line-height: 1.1;
+      color: var(--color-brand);
+      letter-spacing: 0.01em;
+    }
+
+    .contact__phone {
+      font-size: 21pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--color-text);
+      margin-top: 4mm;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .help {
+        display: none;
+      }
+
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="help">
+    <strong>Affiche A4</strong><br />
+    Format : 210 x 297 mm, portrait, sans fond perdu.<br />
+    Export PDF : échelle 100 %, aucune marge, fonds graphiques activés.
+  </div>
+
+  <section class="sheet" aria-label="Affiche">
+    <div class="frame">
+      <img class="logo" src="assets/logo-business-card.png" alt="" />
+      <h1 class="title">Shala Yoga</h1>
+      <div class="subtitle">Studio de Yoga</div>
+
+      <div class="rule" aria-hidden="true"></div>
+
+      <ul class="practices">
+        <li class="practice">
+          <h2 class="practice__name">Ashtanga</h2>
+          <p class="practice__desc">Une pratique traditionnelle, dynamique et structurée</p>
+        </li>
+        <li class="practice">
+          <h2 class="practice__name">Vinyasa</h2>
+          <p class="practice__desc">Des enchaînements fluides, guidés par le souffle</p>
+        </li>
+        <li class="practice">
+          <h2 class="practice__name">Yoga périnatal</h2>
+          <p class="practice__desc">Un accompagnement en douceur, pendant et après la grossesse</p>
+        </li>
+      </ul>
+
+      <div class="online">
+        <div class="online__label">Où que vous soyez</div>
+        <h2 class="online__title">Online yoga</h2>
+        <p class="online__desc">
+          Cours particuliers en visio, en direct avec votre professeure.<br />
+          Séances de 35 minutes ou d'une heure.
+        </p>
+      </div>
+
+      <div class="contact">
+        <div class="contact__url">www.shalayoga.fr</div>
+        <div class="contact__phone">06 85 56 57 73</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
